@@ -16,11 +16,21 @@ function TakeQuiz() {
     return (
         <div className="take-quiz">
             <h2>Take Quiz</h2>
+
             {quizQuestions.length > 0 && (
-                <p> {quizQuestions[0].question}</p>
+                <div>
+                    <p><strong>{quizQuestions[0].question}</strong></p>
+
+                    <ul>
+                        {quizQuestions[0].options.map((opt, i) => (
+                            <li key={i}>{opt}</li>
+                        ))}
+                    </ul>
+                </div>
             )}
         </div>
     );
+
 }
 
 export default TakeQuiz;
